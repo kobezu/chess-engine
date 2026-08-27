@@ -6,6 +6,7 @@
 
 #include "chessboard.hpp"
 #include "textures.hpp"
+#include "chessgame.hpp"
 
 constexpr int screenWidth = 600;
 constexpr int screenHeight = 600;
@@ -17,7 +18,8 @@ int main()
 
     loadPieceTextures();
     
-    ChessBoard chessBoard { { 0.0f, 0.0f }, screenWidth / 8 };
+    ChessGame chessGame {};
+    ChessBoard chessBoard {&chessGame, true, { 0.0f, 0.0f }, screenWidth / 8 };
     RVector2 mousePoint { 0.0f, 0.0f };
 
     // Main game loop
@@ -32,6 +34,12 @@ int main()
         BeginDrawing();
             ClearBackground(RAYWHITE);
             chessBoard.Draw();
+            if (IsKeyDown(KEY_W)) {             
+                chessBoard.DrawAttackMap(true);
+            }
+            if (IsKeyDown(KEY_B)) { 
+                chessBoard.DrawAttackMap(false);
+            }
         EndDrawing();
     }
 

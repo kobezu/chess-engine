@@ -30,12 +30,18 @@ if (NOT raylib_cpp_FOUND)
 endif()
 
 add_executable(${PROJECT_NAME} 
-    src/main.cpp 
-    src/chessboard.cpp
-    src/chesspiece.cpp
-    src/textures.cpp
+    src/gui/main.cpp 
+    src/gui/chessboard.cpp
+    src/gui/textures.cpp
+    src/engine/uci.cpp
+    src/engine/chessgame.cpp
 )
 
-target_include_directories(${PROJECT_NAME} PRIVATE src)
-set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
+target_include_directories(${PROJECT_NAME} 
+    PRIVATE src/gui 
+    PRIVATE src/common
+    PRIVATE src/engine
+)
+
+set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 20)
 target_link_libraries(${PROJECT_NAME} PUBLIC raylib raylib_cpp)

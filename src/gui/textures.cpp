@@ -3,12 +3,12 @@
 #include <map>
 
 #include "textures.hpp"
-#include "piece.hpp"
+#include "types.hpp"
 
 using namespace std::string_literals;
 
 namespace {
-  const std::map<Piece, std::string_view> pieceNames = {
+  const std::map<Piece::Type, std::string_view> pieceNames = {
     { Piece::king, "king" }, 
     { Piece::queen, "queen" }, 
     { Piece::rook, "rook" },
@@ -17,8 +17,8 @@ namespace {
     { Piece::pawn, "pawn" }
   };
 
-  std::map<Piece, PieceTexture> whitePieces {};
-  std::map<Piece, PieceTexture> blackPieces {};
+  std::map<Piece::Type, PieceTexture> whitePieces {};
+  std::map<Piece::Type, PieceTexture> blackPieces {};
   
   // Path for the piece image file
   const std::string imgPath(std::string_view name, bool isWhite) {
@@ -33,7 +33,7 @@ void loadPieceTextures() {
   }
 };
 
-const PieceTexture* getPieceTexture(Piece piece, bool isWhite) {
+const PieceTexture* getPieceTexture(Piece::Type piece, bool isWhite) {
   if (isWhite) {
     return &whitePieces.at(piece);
   } else {

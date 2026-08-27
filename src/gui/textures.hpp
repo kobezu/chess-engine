@@ -1,10 +1,10 @@
-#ifndef CHESS_ENGINE_SRC_TEXTURES_HPP
-#define CHESS_ENGINE_SRC_TEXTURES_HPP
+#ifndef CHESS_ENGINE_SRC_GUI_TEXTURES_HPP
+#define CHESS_ENGINE_SRC_GUI_TEXTURES_HPP
 
 #include <string>
 
 #include "raylib-cpp.hpp"
-#include "piece.hpp"
+#include "types.hpp"
 
 struct PieceTexture {
   RRectangle rectangle {};
@@ -18,6 +18,6 @@ struct PieceTexture {
 };
 
 void loadPieceTextures();
-const PieceTexture* getPieceTexture(Piece piece, bool isWhite);
+const PieceTexture* getPieceTexture(Piece::Type piece, bool isWhite);
 
 #endif
